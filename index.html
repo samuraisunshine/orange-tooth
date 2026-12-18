@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="Orange Tooth — облегчённая браузерная версия: полигон хлама в духе закатной пустоши." />
+    <title>Orange Tooth</title>
+    <script type="module" crossorigin src="./assets/index-CEBKCgGq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D_UnTG1j.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view"></canvas>
+      <div id="vignette"></div>
+      <div id="hud"></div>
+      <canvas id="dude" width="128" height="128"></canvas>
+      <div id="touch"></div>
+      <div id="screens"></div>
+      <div id="toast"></div>
+      <div id="radio">
+        <div id="radio-panel" class="panel">
+          <div class="radio-head"><span>РАДИО · СТОУНЕР</span><button id="radio-close" type="button" title="Свернуть">✕</button></div>
+          <div id="radio-player"></div>
+          <div id="radio-status">Загружаем YouTube…</div>
+          <div class="radio-ctrl">
+            <button id="radio-play" type="button">ИГРАТЬ</button>
+            <button id="radio-next" type="button">СЛЕД. ТРЕК</button>
+          </div>
+          <div id="radio-note">Станция: стоунер, пустыня, сладж. Плейлист-источник: <a href="https://music.youtube.com/playlist?list=PLStKMi35RJsEWGNiVt6uELbLg8rgWNe3Y" target="_blank" rel="noopener">Stoner Rock &amp; Psychedelic Space Rock</a></div>
+          <div id="radio-fallback">YouTube не дал включить плеер. Открой <a href="https://music.youtube.com/playlist?list=PLStKMi35RJsEWGNiVt6uELbLg8rgWNe3Y" target="_blank" rel="noopener">плейлист в YouTube Music</a>.</div>
+        </div>
+      </div>
+      <div id="loading">ЗАГРУЗКА…</div>
+    </div>
+    <script>
+      // Если игра не запустилась, пишем причину прямо на экране загрузки.
+      (function () {
+        function fail(msg) {
+          var el = document.getElementById('loading');
+          if (!el || el.classList.contains('hidden')) return;
+          el.style.cssText = 'padding:24px;font-size:15px;letter-spacing:0;text-align:center;line-height:1.5';
+          el.textContent = 'Не запустилось. Открой в Chrome или Safari (не внутри мессенджера). Если не помогло, пришли скриншот: ' + msg;
+        }
+        window.addEventListener('error', function (e) { if (e.message) fail(e.message); });
+        window.addEventListener('unhandledrejection', function (e) { fail(String(e.reason)); });
+      })();
+    </script>
+  </body>
+</html>
